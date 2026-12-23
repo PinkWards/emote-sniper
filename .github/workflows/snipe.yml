@@ -8,6 +8,7 @@ on:
 jobs:
   update-files:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     
     permissions:
       contents: write  
@@ -31,14 +32,14 @@ jobs:
       - name: Check for changes
         id: git-check
         run: |
-          git diff --exit-code EmoteSniper.json AnimationSniper.json || echo "changes=true" >> $GITHUB_OUTPUT
+          git diff --exit-code EmoteSniper.json AnimationSniper.json AnimationSniperoffsale.json || echo "changes=true" >> $GITHUB_OUTPUT
       
       - name: Commit and push changes
         if: steps.git-check.outputs.changes == 'true'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add EmoteSniper.json AnimationSniper.json
+          git add EmoteSniper.json AnimationSniper.json AnimationSniperoffsale.json
           git commit -m "🤖 Auto update emotes and animations - $(date '+%Y-%m-%d %H:%M:%S UTC')"
           git push
       
@@ -53,6 +54,16 @@ jobs:
             echo "🕒 Last update: $LAST_UPDATE"
           else
             echo "⚠️ EmoteSniper.json not found"
+          fi
+          echo "--- AnimationSniperoffsale ---"
+          if [ -f "AnimationSniperoffsale.json" ]; then
+            TOTAL_ITEMS=$(jq '.totalItems' AnimationSniperoffsale.json)
+            LAST_UPDATE=$(jq -r '.lastUpdate' AnimationSniperoffsale.json)
+            echo "✅ AnimationSniperoffsale update completed successfully"
+            echo "📊 Total items: $TOTAL_ITEMS"
+            echo "🕒 Last update: $LAST_UPDATE"
+          else
+            echo "⚠️ AnimationSniperoffsale.json not found"
           fi
           echo "--- AnimationSniper ---"
           if [ -f "AnimationSniper.json" ]; then

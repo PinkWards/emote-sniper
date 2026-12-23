@@ -15,6 +15,12 @@ const APIs = [
         outputFile: "EmoteSniper.json"
     },
     {
+        name: "Roblox Official Emotes",
+        baseUrl:
+            "https://catalog.roproxy.com/v1/search/items/details?Category=12&Subcategory=39&CreatorTargetId=1&CreatorType=User&IncludeNotForSale=true&Limit=30",
+        outputFile: "RobloxEmotes.json"
+    },
+    {
         name: "Basic Animation API",
         baseUrl:
             "https://catalog.roproxy.com/v1/search/items/details?Category=12&Subcategory=38&salesTypeFilter=1&Limit=30",

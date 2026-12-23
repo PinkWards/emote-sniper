@@ -32,14 +32,14 @@ jobs:
       - name: Check for changes
         id: git-check
         run: |
-          git diff --exit-code EmoteSniper.json AnimationSniper.json AnimationSniperoffsale.json || echo "changes=true" >> $GITHUB_OUTPUT
+          git diff --exit-code EmoteSniper.json RobloxEmotes.json AnimationSniper.json AnimationSniperoffsale.json || echo "changes=true" >> $GITHUB_OUTPUT
       
       - name: Commit and push changes
         if: steps.git-check.outputs.changes == 'true'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add EmoteSniper.json AnimationSniper.json AnimationSniperoffsale.json
+          git add EmoteSniper.json RobloxEmotes.json AnimationSniper.json AnimationSniperoffsale.json
           git commit -m "🤖 Auto update emotes and animations - $(date '+%Y-%m-%d %H:%M:%S UTC')"
           git push
       
@@ -54,6 +54,16 @@ jobs:
             echo "🕒 Last update: $LAST_UPDATE"
           else
             echo "⚠️ EmoteSniper.json not found"
+          fi
+          echo "--- RobloxEmotes ---"
+          if [ -f "RobloxEmotes.json" ]; then
+            TOTAL_ITEMS=$(jq '.totalItems' RobloxEmotes.json)
+            LAST_UPDATE=$(jq -r '.lastUpdate' RobloxEmotes.json)
+            echo "RobloxEmotes update completed successfully"
+            echo "Total items: $TOTAL_ITEMS"
+            echo "Last update: $LAST_UPDATE"
+          else
+            echo "RobloxEmotes.json not found"
           fi
           echo "--- AnimationSniperoffsale ---"
           if [ -f "AnimationSniperoffsale.json" ]; then
